@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>四則演算ゲーム</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    .card { border: 1px solid #ccc; border-radius: 12px; padding: 20px; width: 300px; }
+    button { padding: 10px 16px; border-radius: 8px; border: none; cursor: pointer; }
+    #result { margin-top: 10px; font-size: 1.2em; }
+  </style>
+</head>
+<body>
+  <h1>四則演算ゲーム</h1>
+  <div class="card">
+    <div id="question">問題がここに表示されます</div>
+    <input id="answer" type="number" placeholder="答えを入力" />
+    <br /><br />
+    <button onclick="checkAnswer()">答える</button>
+    <button onclick="newQuestion()">次の問題</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    let currentAnswer = 0;
+
+    function newQuestion() {
+      const a = Math.floor(Math.random() * 20) + 1;
+      const b = Math.floor(Math.random() * 20) + 1;
+      const ops = ['+', '-', '*', '/'];
+      const op = ops[Math.floor(Math.random() * ops.length)];
+
+      let questionText = `${a} ${op} ${b}`;
+      currentAnswer = eval(questionText);
+
+      // 小数を丸める
+      currentAnswer = Math.round(currentAnswer * 100) / 100;
+
+      document.getElementById('question').textContent = questionText;
+      document.getElementById('result').textContent = '';
+      document.getElementById('answer').value = '';
+    }
+
+    function checkAnswer() {
+      const input = Number(document.getElementById('answer').value);
+      const result = document.getElementById('result');
+
+      if (input === currentAnswer) {
+        result.textContent = '正解！🎉';
+        result.style.color = 'green';
+      } else {
+        result.textContent = `不正解… 正解は ${currentAnswer}`;
+        result.style.color = 'red';
+      }
+    }
+
+    newQuestion();
+  </script>
+</body>
+</html>
